@@ -137,6 +137,10 @@ If a draft model is combined with a draftless decoding the draftless decoding ha
 --spec-draft-p-min, --draft-p-min       P
                                         minimum speculative decoding probability (greedy) (default: 0.00)
                                         (env: LLAMA_ARG_SPEC_DRAFT_P_MIN)
+--spec-draft-accept-top-k               N
+                                        accept draft tokens in the target top-N candidates after sampler
+                                        filtering (0 = strict match, default: 0; -1 = inherit --top-k)
+                                        (env: LLAMA_ARG_SPEC_DRAFT_ACCEPT_TOP_K)
 --spec-draft-ngl, -ngld, --gpu-layers-draft, --n-gpu-layers-draft  N
                                         max. number of draft model layers to store in VRAM, either an exact number, 'auto', or 'all' (default: auto)
                                         (env: LLAMA_ARG_N_GPU_LAYERS_DRAFT)

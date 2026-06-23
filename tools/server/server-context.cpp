@@ -3819,7 +3819,9 @@ private:
                 common_sampler_ptr smpl_save(common_sampler_clone(slot.smpl.get()));
 
                 GGML_ASSERT(slot.spec_i_batch.size() == n_draft + 1);
-                auto accepted = common_sampler_sample_and_accept_n(slot.smpl.get(), slot.ctx_tgt, slot.spec_i_batch, slot.spec_draft);
+                auto accepted = common_sampler_sample_and_accept_n(
+                    slot.smpl.get(), slot.ctx_tgt, slot.spec_i_batch, slot.spec_draft,
+                    params_base.speculative.draft.accept_top_k);
                 slot.spec_i_batch.clear();
 
                 GGML_ASSERT(accepted.size() >= 1);
